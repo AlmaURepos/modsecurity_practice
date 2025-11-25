@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <body class="bg-light">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h1 class="card-title text-center mb-4">Search System</h1>
+                            <div class="mb-3">
+                                <div class="alert alert-info" role="alert">
+                                    <b>Данные:</b> JSON-файл с постами (id, userId, title, body) из <a href="https://jsonplaceholder.typicode.com/posts" target="_blank">jsonplaceholder</a>.<br>
+                                    <b>Примеры поиска:</b>
+                                    <ul class="mb-1">
+                                        <li><code>sunt aut facere</code> — по заголовку</li>
+                                        <li><code>architecto</code> — по содержимому</li>
+                                        <li><code>' OR '1'='1</code> — тест SQL Injection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <form method="post" action="/search" class="d-flex mb-3">
+                                <input type="text" name="query" value="{{ query }}" class="form-control me-2" placeholder="Например: sunt aut facere, 1=1, ' OR '1'='1'">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </form>
+                            {% if results is not none %}
+                                <h5 class="mb-2">Results:</h5>
+                                <ul class="list-group mb-0">
+                                {% for item in results %}
+                                    <li class="list-group-item"><strong>{{ item.title }}</strong><br><small>{{ item.body }}</small></li>
+                                {% else %}
+                                    <li class="list-group-item text-muted">No results found.</li>
+                                {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</body>
+</html>
